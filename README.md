@@ -1,6 +1,6 @@
 # k-event-uring
 
-K1086 · 异步环接口 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1086 · 异步环接口 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 异步提交环（io_uring）模型，维护 SQ 环形容量与操作码校验，满环时施压拒绝提交而不覆盖未消费项。
 
@@ -11,7 +11,7 @@ K1086 · 异步环接口 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import event_uring;`：
 
 ```sh
-k add kense-labs/k-event-uring --version "^0.1.0"
+k add kense-labs/k-event-uring --version "^0.1.1"
 k lock
 k audit
 ```
