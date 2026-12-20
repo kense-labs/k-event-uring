@@ -10,5 +10,7 @@ fn main() {
     let full = event_uring::submit_io(u, 1, 300);
     assert(!full.ok && full.rc == 2);
     assert(event_uring::uring_diagnostic(full.rc) == "io_uring submission queue full");
+    let e1 = event_uring::submit_io(u, 0, 100);
+    assert(!e1.ok && e1.rc == 1);
     print("E2E OK");
 }
