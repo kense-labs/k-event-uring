@@ -1,7 +1,7 @@
 namespace event_uring;
 
 import std;
-import .internal.core;
+import .internal.event_uring_core;
 
 struct Uring {
     sq_cap:    i64    = 4,
@@ -26,7 +26,7 @@ fn uring_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn submit_io(r: Uring&, op: i64, udata: i64) -> SubmitResult {
-    if !core::valid_uring_op(op) || udata <= 0 {
+    if !event_uring_core::valid_uring_op(op) || udata <= 0 {
         return SubmitResult { ok: false, rc: 1, slot: -1, sq_len: r.sq_len };
     }
     if r.sq_len >= r.sq_cap {
