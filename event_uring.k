@@ -19,13 +19,13 @@ struct SubmitResult {
     sq_len: i64  = 0,
 }
 
-fn uring_diagnostic(rc: i64) -> const u8[:] {
+inline fn uring_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid io_uring opcode or user_data"; }
     return "io_uring submission queue full";
 }
 
-fn submit_io(r: Uring&, op: i64, udata: i64) -> SubmitResult {
+inline fn submit_io(r: Uring&, op: i64, udata: i64) -> SubmitResult {
     if !event_uring_core::valid_uring_op(op) || udata <= 0 {
         return SubmitResult { ok: false, rc: 1, slot: -1, sq_len: r.sq_len };
     }
@@ -33,8 +33,8 @@ fn submit_io(r: Uring&, op: i64, udata: i64) -> SubmitResult {
         return SubmitResult { ok: false, rc: 2, slot: -1, sq_len: r.sq_len };
     }
     let idx = r.sq_tail;
-    r.ops[idx] = op;
-    r.user_data[idx] = udata;
+    r.ops[(idx) & 7] = op;
+    r.user_data[(idx) & 7] = udata;
     r.sq_tail = (r.sq_tail + 1) % r.sq_cap;
     r.sq_len += 1;
     return SubmitResult { ok: true, rc: 0, slot: idx, sq_len: r.sq_len };
